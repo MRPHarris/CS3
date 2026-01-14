@@ -1,24 +1,26 @@
 
 # Component versus Sample Spectral Similarity (CS3) in R
 
-Current main branch version: 0.1.2
-
-Current dev branch verison: 0.1.2
+Current main branch version: 0.1.2 Current dev branch verison: 0.1.3
 
 The CS3 package is an implementation of the Component-Versus-Sample
-Spectral Similarity (CS3) approach for three-dimensional fluorescence (Excitation-Emission Matrix; EEM)
-model verification in the R statistical programming langauge. The
+Spectral Similarity (CS3) method for three-dimensional fluorescence
+modelling verification for the R statistical programming language. The
 goal of the package is to facilitate intuitive Parallel Factor Analysis
-(PARAFAC) model validation, building upon the R fluorescence framework
-provided by the EEM, eemR, and staRdom packages.
+(PARAFAC) model validation at the whole-model, per-component, and
+per-sample level.
 
-All code relates to the manuscript currently under review in *Analytical
+All code relates to the manuscript currently submitted to *Analytical
 Methods* titled *CS3: a new diagnostic tool for EEM-PARAFAC component
 superposition in environmental fluorescence spectroscopy.*
 
 The current github repo is <https://github.com/MRPHarris/CS3>.
 
 ### Package framework
+
+The goal of this package is to integrate the CS3 approach into the
+existing R fluorescence framework provided by the EEM, eemR, and staRdom
+packages.
 
 This package operates almost entirely around a single function,
 `per_eem_ssc`. This function compares one or more PARAFAC components

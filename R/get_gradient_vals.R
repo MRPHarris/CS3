@@ -1,16 +1,16 @@
-# Functions used in the correction function extract_complete_peaks()
-# These are all variously modified ports of code originally used in the RamanIntegrationRange function from
-# the drEEM MATLAB package.
-# Function originally presented in: Utilises code from Murphy, K. R. (2011). notes A Note on Determining the Extent of the Water Raman Peak in Fluorescence Spectroscopy. Applied Spectroscopy, 65(2), 233–236. https://doi.org/10.1366/10-06136.
-# MATLAB toolbox: Murphy, K. R., Stedmon, C. A., Graeber, D. and Bro, R.: Fluorescence spectroscopy and multi-way techniques. PARAFAC, Anal. Methods, 5, 6557-6566, 2013.
-
-
 #' Find the wavelength values of positive and negative gradients in a matrix.
 #'
 #' @description Use a discrete numerical gradient to find all gradient values in a given matrix.
 #'
 #' @param mat a data.matrix
 #' @param tolerance a decimal representing percentage tolerance. 0.01 (1%) by default.
+#'
+#' @references
+#' Murphy, K. R. (2011). notes A Note on Determining the Extent of the Water Raman Peak
+#' in Fluorescence Spectroscopy. Applied Spectroscopy, 65(2), 233–236. https://doi.org/10.1366/10-06136.
+#'
+#' Murphy, K. R., Stedmon, C. A., Graeber, D. and Bro, R.: Fluorescence spectroscopy
+#' and multi-way techniques. PARAFAC, Anal. Methods, 5, 6557-6566, 2013.
 #'
 #' @importFrom stats smooth
 #'
@@ -77,87 +77,3 @@ get_gradient_vals <- function(mat, tolerance = 0.01){
   names(grad_list_it) <- c("pos","neg")
   grad_list_it
 }
-
-#' Determine the number of discrete gradient segments.
-#'
-#' @description given a set of gradients, return the number of uninterrupted positive and negative gradient sequences.
-#'
-#' @param grads gradient values, returned from get_gradient_vals()
-#'
-#' @noRd
-#'
-nsegments <- function(grads){
-  segments <- lapply(1:length(grads), function(g){
-    type <- grads[[g]]
-    diffs <- diff(type)[which(!is.na(diff(type)))]
-    nseg <- as.numeric(length(diffs[diffs > 1])+1)
-  })
-  names(segments) <- names(grads)
-  segments
-}
-
-#' Use data.table to find the nearest value in a vector.
-#'
-#' @description Using binary search provided by the data table package, find the nearest value. Originally from https://github.com/MRPHarris/eemUtils.
-#'
-#' @param data a vector of numeric values to search within
-#' @param value to drive binary search. i.e. output will be closest value to this input.
-#'
-#' @importFrom data.table data.table
-#' @importFrom data.table setattr
-#' @importFrom data.table setkey
-#'
-#' @noRd
-#'
-binary_search_nearest_int <- function(data, value){
-  if(!is.numeric(data)){
-    data <- as.numeric(data)
-  }
-  if(!is.numeric(value)){
-    value <- is.numeric(value)
-  }
-  data_tab <- data.table(data, val = data)
-  setattr(data_tab, "sorted","data")
-  setkey(data_tab, data)
-  nearest <- as.numeric(data_tab[J(value), roll = "nearest"][1,2])
-  nearest
-}
-
-#' Determine if a matrix contains only positive values
-#'
-#' @description Positive value determination in a matrix
-#'
-#' @param Xmatrix the input matrix
-#'
-#' @noRd
-#'
-ispos <- function(Xmatrix){
-  has.neg <- apply(as.data.frame(Xmatrix), 1, function(col) any(col <= 0))
-  if(any(has.neg == TRUE, na.rm = TRUE)){
-    TrueOrFalse = 0
-  } else {
-    TrueOrFalse = 1
-  }
-  TrueOrFalse
-}
-
-#' Determine if a matrix contains only negative values
-#'
-#' @description Negative value determination in a matrix
-#'
-#' @param Xmatrix the input matrix
-#'
-#' @noRd
-#'
-isneg <- function(Xmatrix){
-  has.pos <- apply(as.data.frame(Xmatrix), 1, function(col) any(col > 0))
-  if(any(has.pos == TRUE, na.rm = TRUE)){
-    TrueOrFalse = 0
-  } else {
-    TrueOrFalse = 1
-  }
-  TrueOrFalse
-}
-
-
-#
