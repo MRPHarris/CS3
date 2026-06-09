@@ -7,17 +7,17 @@ output: github_document
 Current main branch version: 0.1.2
 Current dev branch verison: 0.1.3
 
-The CS3 package is an implementation of the Component-Versus-Sample Spectral Similarity (CS3) method for three-dimensional fluorescence modelling verification for the R statistical programming language. The goal of the package is to facilitate intuitive Parallel Factor Analysis (PARAFAC) model validation at the whole-model, per-component, and per-sample level.
+The CS3 package is an implementation of the Component-Versus-Sample Spectral Similarity (CS3) method for Excitation Emission matrix (EEM) Parallel Factor Analysis (PARAFAC) verification for the R statistical programming language.
 
-All code relates to the manuscript currently submitted to *Analytical Methods* titled *CS3: a new diagnostic tool for EEM-PARAFAC component superposition in environmental fluorescence spectroscopy.*
+All code relates to the manuscript currently submitted to *Methods and Applications in Fluorescence* titled *CS3: a tool for EEM-PARAFAC component specification and superposition in environmental fluorescence spectroscopy.*
 
 The current github repo is https://github.com/MRPHarris/CS3.
 
 ### Package framework
 
-The goal of this package is to integrate the CS3 approach into the existing R fluorescence framework provided by the EEM, eemR, and staRdom packages. 
+The goal of this package is to implement the CS3 approach within the existing R fluorescence framework provided by the EEM, eemR, and staRdom packages, thereby preventing duplication of effort.
 
-This package operates almost entirely around a single function, `per_eem_ssc`. This function compares one or more PARAFAC components with constituent EEM spectra at the target component peak wavelength position. This provides a way to meaningfully evaluate the way in which a PARAFAC model minimises residuals on a per-component basis. It is particularly useful at diagnosing under-fitting, as it is sensitive to the presence of residuals sharing the EEM space of a component.
+Most of the package operates through the function `per_eem_ssc`. This function compares one or more PARAFAC components with constituent EEM spectra at the target component peak wavelength position. This provides a way to meaningfully evaluate the way in which a PARAFAC model minimises residuals on a per-component basis. It is particularly useful at diagnosing under-specification, as it is sensitive to the presence of residuals sharing the EEM space of a target component.
 
 Four corrections are applied during this operation:
 
@@ -41,7 +41,7 @@ The `per_eem_ssc` function will produce a data frame of similarity scores for a 
 
 ### Using the package
 
-The `per_eem_ssc` only requires two things: a PARAFAC model object, returned from `staRdom::eem_parafac()`, and the eemlist used to generate the model. An optional (and recommended) addition is to create a quantification limit EEM object from the blanks accompanying the EEM dataset, supplied to `create_MQL_EEM`. The eemlist/s must be compliant with the staRdom/EEM/eemR fluorescence framework for R (see Pucher et al., 2019). Supply these parameters to the main function, and you're good to go.
+The `per_eem_ssc` only requires two things: a PARAFAC model object, returned from `staRdom::eem_parafac()`, and the eemlist used to generate the model. An optional (and recommended) addition is to create a method quantification limit EEM object from the blanks accompanying the EEM dataset, supplied to `create_MQL_EEM`. The eemlist/s must be compliant with the staRdom/EEM/eemR fluorescence framework for R (see Pucher et al., 2019). Supply these parameters to the main function, and you're good to go.
 
 ### A note on code from Murphy (2011) for gradient peak detection
 
