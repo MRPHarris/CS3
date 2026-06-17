@@ -8,9 +8,15 @@ Current main branch version: 0.1.3
 
 The CS3 package is an implementation of the Component-Versus-Sample Spectral Similarity (CS3) method for Excitation Emission matrix (EEM) Parallel Factor Analysis (PARAFAC) verification for the R statistical programming language.
 
-All code relates to the manuscript submitted to *Methods and Applications in Fluorescence* titled *CS3: a tool for EEM-PARAFAC component specification and superposition in environmental fluorescence spectroscopy.*
+All code relates to the manuscript submitted to *Methods and Applications in Fluorescence* titled *CS3: a tool for EEM-PARAFAC component specification and superposition in environmental fluorescence spectroscopy*.
+
+If you use this package or any code therein, please cite the above manuscript if and when it is published.
 
 The current github repo is https://github.com/MRPHarris/CS3.
+
+<p align="center">
+  <img src="man/images/AA S4 CS3 Demonstration_v9.png" height="400px" />
+</p>
 
 ### Installing the package
 

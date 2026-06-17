@@ -11,9 +11,17 @@ programming language.
 All code relates to the manuscript submitted to *Methods and
 Applications in Fluorescence* titled *CS3: a tool for EEM-PARAFAC
 component specification and superposition in environmental fluorescence
-spectroscopy.*
+spectroscopy*.
+
+If you use this package or any code therein, please cite the above
+manuscript if and when it is published.
 
 The current github repo is <https://github.com/MRPHarris/CS3>.
+
+<p align="center">
+
+<img src="man/images/AA S4 CS3 Demonstration_v9.png" height="400px" />
+</p>
 
 ### Installing the package
 
