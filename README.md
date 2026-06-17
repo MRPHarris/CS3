@@ -1,6 +1,8 @@
 
 # Component versus Sample Spectral Similarity (CS3) in R
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20725352.svg)](https://doi.org/10.5281/zenodo.20725352)
+
 Current main branch version: 1.0.0
 
 The CS3 package is an implementation of the Component-Versus-Sample
