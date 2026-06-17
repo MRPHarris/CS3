@@ -12,6 +12,21 @@ All code relates to the manuscript submitted to *Methods and Applications in Flu
 
 The current github repo is https://github.com/MRPHarris/CS3.
 
+### Installing the package
+
+Use the code below to install the `CS3` package using `pak`. 
+
+```{r install, eval = FALSE}
+# Get the pak package
+install.packages('pak')
+
+# Install the CS3 package
+pak::pak("MRPHarris/CS3")
+
+# Load the CS3 package
+library(CS3)
+```
+
 ### Package framework
 
 The goal of this package is to implement the CS3 approach within the existing R fluorescence framework provided by the EEM, eemR, and staRdom packages, thereby preventing duplication of effort.
@@ -28,7 +43,7 @@ Four corrections are applied during this operation:
 
 4) Incomplete excitation peak removal. The shift and shape sensitive congruence metric was developed by Wunsch et al., 2019, in order to better compare excitation spectra. However, this metric is also useful in picking up small excitation spectral differences. To apply it, it is necessary to remove incomplete peaks so as not to bias the peak position penalty term (incorrect assignment of peaks). A gradient-based peak detection and trimming method based upon Murphy (2011) is applied for this purpose. SSC comparisons are made only to trimmed spectra. 
 
-After passing through some combination of these corrections, spectra are evaluated for TCC and/or SSC, and the results returned. High metric values indicate that a component strongly matches the spectra in the EEMs it claims it is explaining. Low values indicate that this component is poorly fitted. However, the values should not be averaged and taken at face value, as this would essentially be a sub-par split-half test. Instead, the values should be plotted against other model performance metrics along with the component loadings, and used to infer where the model is falling down. Are there specific samples where the model and sample similarity falls apart? Why might this be? Is spectral averaging occurring; are more components required?
+After passing through some combination of these corrections, spectra are evaluated for TCC and/or SSC, and the results returned. High metric values indicate that a component strongly matches the spectra in the EEMs it claims it is explaining. Low values indicate that this component is poorly fitted. Be wary of samples with low per-component loadings as noise can have an influence on the returned scores. Values should be plotted against other model performance metrics along with the component loadings, and used to infer where the model is falling down. Are there specific samples where the model and sample similarity falls apart? Why might this be? Is spectral averaging occurring; are more components required?
 
 ### Method limit handling
 
@@ -41,6 +56,10 @@ The `per_eem_ssc` function will produce a data frame of similarity scores for a 
 ### Using the package
 
 The `per_eem_ssc` only requires two things: a PARAFAC model object, returned from `staRdom::eem_parafac()`, and the eemlist used to generate the model. An optional (and recommended) addition is to create a method quantification limit EEM object from the blanks accompanying the EEM dataset, supplied to `create_MQL_EEM`. The eemlist/s must be compliant with the staRdom/EEM/eemR fluorescence framework for R (see Pucher et al., 2019). Supply these parameters to the main function, and you're good to go.
+
+### Example figures and analysis
+
+All figures and analyses in the manuscript introducing this approach can be reproduced using the repository at this link: https://github.com/MRPHarris/CS3-manuscript-code
 
 ### A note on code from Murphy (2011) for gradient peak detection
 

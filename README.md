@@ -15,6 +15,21 @@ spectroscopy.*
 
 The current github repo is <https://github.com/MRPHarris/CS3>.
 
+### Installing the package
+
+Use the code below to install the `CS3` package using `pak`.
+
+``` r
+# Get the pak package
+install.packages('pak')
+
+# Install the CS3 package
+pak::pak("MRPHarris/CS3")
+
+# Load the CS3 package
+library(CS3)
+```
+
 ### Package framework
 
 The goal of this package is to implement the CS3 approach within the
@@ -60,13 +75,13 @@ After passing through some combination of these corrections, spectra are
 evaluated for TCC and/or SSC, and the results returned. High metric
 values indicate that a component strongly matches the spectra in the
 EEMs it claims it is explaining. Low values indicate that this component
-is poorly fitted. However, the values should not be averaged and taken
-at face value, as this would essentially be a sub-par split-half test.
-Instead, the values should be plotted against other model performance
-metrics along with the component loadings, and used to infer where the
-model is falling down. Are there specific samples where the model and
-sample similarity falls apart? Why might this be? Is spectral averaging
-occurring; are more components required?
+is poorly fitted. Be wary of samples with low per-component loadings as
+noise can have an influence on the returned scores. Values should be
+plotted against other model performance metrics along with the component
+loadings, and used to infer where the model is falling down. Are there
+specific samples where the model and sample similarity falls apart? Why
+might this be? Is spectral averaging occurring; are more components
+required?
 
 ### Method limit handling
 
@@ -108,6 +123,12 @@ dataset, supplied to `create_MQL_EEM`. The eemlist/s must be compliant
 with the staRdom/EEM/eemR fluorescence framework for R (see Pucher et
 al., 2019). Supply these parameters to the main function, and you’re
 good to go.
+
+### Example figures and analysis
+
+All figures and analyses in the manuscript introducing this approach can
+be reproduced using the repository at this link:
+<https://github.com/MRPHarris/CS3-manuscript-code>
 
 ### A note on code from Murphy (2011) for gradient peak detection
 
