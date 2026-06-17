@@ -13,10 +13,6 @@
 #' @param complete_peak_ex TRUE/FALSE to use the gradient method to find the max
 #' intensity (i.e. peak) following the removal of an incomplete peak. Ex only.
 #'
-#' @references
-#'
-#'
-#'
 #' @importFrom dplyr filter
 #'
 #' @export
