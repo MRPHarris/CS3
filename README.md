@@ -1,7 +1,7 @@
 
 # Component versus Sample Spectral Similarity (CS3) in R
 
-Current main branch version: 0.1.3
+Current main branch version: 1.0.0
 
 The CS3 package is an implementation of the Component-Versus-Sample
 Spectral Similarity (CS3) method for Excitation Emission matrix (EEM)
