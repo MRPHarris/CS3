@@ -295,7 +295,7 @@ per_eem_ssc <- function(pfmodel,
         }
       }
       # Correction step 2: interpolation to 1nm bandwidth
-      if(!isTRUE(interp_1nm)){
+      if(!is.null(interp_1nm)){
         if(interp_1nm == "ex"){
           mat_ex_it <- interpolate_matrix_1nm(mat = mat_ex_it, mat_out = TRUE)
         } else if(interp_1nm == "em"){
@@ -308,7 +308,7 @@ per_eem_ssc <- function(pfmodel,
         }
       }
       # Correction step 3: smoothing with Savitzky-Golay filter
-      if(!isTRUE(smooth_sg)){
+      if(!is.null(smooth_sg)){
         data("sg_terms_deftab") # default smoothing terms. Eventually tweakable (I hope)
         if(smooth_sg == "ex"){
           mat_ex_it <- sg_smooth(mat = mat_ex_it,  rev_spec = reverse_sg, n = sg_terms_deftab['ex','n'], p = sg_terms_deftab['ex','p'], m = sg_terms_deftab['ex','m'], ts = sg_terms_deftab['ex','ts'])
