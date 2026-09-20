@@ -14,7 +14,7 @@
 #'
 #' @noRd
 #'
-sg_smooth <- function(mat, rev_spec = TRUE, neg_to_0 = TRUE, p = 2, n = 21, m = 0, ts = 1){
+sg_smooth <- function(mat, rev_spec = TRUE, neg_to_0 = FALSE, p = 2, n = 21, m = 0, ts = 1){
   # Apply Savitzky-Golay smoother.
   # Reversing spectra as in practice this seems to reduce boundary artefacts at shorter wavelengths
   mat_init = mat # preserve initial matrix for rownames
@@ -28,7 +28,7 @@ sg_smooth <- function(mat, rev_spec = TRUE, neg_to_0 = TRUE, p = 2, n = 21, m = 
     mat_smth <- mat_smth[nrow(mat_smth):1,] %>% data.matrix() %>% 'rownames<-'(c(rownames(mat_init)))
   }
   if(isTRUE(neg_to_0)){
-    mat_smth[1][mat_smth[1] < 0] <- 0
+    mat_smth[1][mat_smth[1] < 0] <- 0 # Legacy code; unsure why I wrote this. Perhaps an issue with first/last rows trending to <0?
   }
   mat_smth
 }

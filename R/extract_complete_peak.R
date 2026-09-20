@@ -36,11 +36,13 @@ extract_complete_peak <- function(mat1, mat2, tolerance = 0.05, verbose = FALSE,
   skip_condition <- lapply(gradient_values, function(x){
     counterA <- counterA + 1
     if(all(is.na(unlist(x)))){
-      checkval <- TRUE
+      checkval <- TRUE # All NA?
     } else if(all(unlist(matrices[counterA]) <= 0) && isTRUE(skip_allneg)){
-      checkval <- TRUE
+      checkval <- TRUE # VALUES (not gradients) negative?
+    } else if(all(is.na(x$pos))){
+      checkval <- TRUE # All gradient values are negative; there can be no peaks. Usually a "full shoulder" feature.
     } else {
-      checkval <- x$pos[min(which(!is.na(x$pos)))] < x$neg[min(which(!is.na(x$neg)))]
+      checkval <- x$pos[min(which(!is.na(x$pos)))] < x$neg[min(which(!is.na(x$neg)))] # Does it start with positive gradients?
     }
   })
   # get number of segments per segment object
@@ -67,7 +69,7 @@ extract_complete_peak <- function(mat1, mat2, tolerance = 0.05, verbose = FALSE,
       val
     }
   })
-  ## trough locations. Looped; lapply wouldn't crack it.
+  ## trough locations. Looped; couldn't figure out a lapply here.
   trough_wavelengths <- vector("list", length = 2)
   for(v in seq_along(trough_wavelengths)){
     mat <- matrices[[v]]
