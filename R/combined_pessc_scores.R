@@ -59,7 +59,7 @@ combined_pessc_scores <- function(per_eem_ssc_res,
         }
         per_eem_ssc_res <- per_eem_ssc_res %>%
           mutate(fmax = loading_values) %>%
-          mutate(above_LoQ = ifelse(fmax > (max(fmax, na.rm = T) * 1/set_threshold_pct),
+          mutate(above_LoQ = ifelse(fmax > (max(fmax, na.rm = T) * set_threshold_pct/100),
                                     yes = 1,
                                     no = 0)) %>%
           select(-c(fmax))
