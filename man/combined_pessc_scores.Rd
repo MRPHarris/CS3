@@ -2,16 +2,26 @@
 % Please edit documentation in R/combined_pessc_scores.R
 \name{combined_pessc_scores}
 \alias{combined_pessc_scores}
-\title{Generate average component-sample similarity scores.}
+\title{Generate mean component-sample similarity scores.}
 \usage{
-combined_pessc_scores(per_eem_ssc_res, LoQ_threshold = TRUE)
+combined_pessc_scores(
+  per_eem_ssc_res,
+  LoQ_threshold = TRUE,
+  set_threshold_pct = NULL,
+  loading_values = NULL
+)
 }
 \arguments{
-\item{per_eem_ssc_res}{an output from per_eem_ssc}
+\item{per_eem_ssc_res}{an output from per_eem_ssc. Either a single-component data.frame, or a list containing the results of multiple components from a PARAFAC model.}
 
-\item{LoQ_threshold}{logical TRUE/FALSE. If TRUE, the function will only use scores for samples that exceed the LoQ. This will have been calculated previously if an MQL EEM object was supplied to the per_eem_ssc function.}
+\item{LoQ_threshold}{logical TRUE/FALSE. If TRUE, the function will only use scores for samples that exceed the LoQ. This can be supplied either by an output from per_eem_ssc() that used a MQL EEM to calculate the LoQ limit, or by setting the parameter set_threshold_pct to a numeric value between 1 and 100.}
+
+\item{set_threshold_pct}{NULL or numeric value between 1 and 100. A numeric threshold will be calculated by finding this percentage of the maximum fmax for a given component. Values beneath this 'floor' will be excluded from the combined scores calculation.}
+
+\item{fmax_loading}{Non-normalised A-mode loading values. One of either: (1) If a single component table is supplied to per_eem_ssc_res, a numeric vector containing per-sample component loadings is required. (2) If a whole-model list is supplied to per_eem_ssc_res, loadings should be supplied as a data.frame containing columns corresponding to each component, and named appropriately. It is advised in this case to use an output of eemUtils::extrpf_loadings() or eemUtils::extrpf_loadings_denorm().}
 }
 \description{
-Produce a simple average of PARAFAC component-sample similarity scores, with
-option for limit of quantification (LoQ) threshold.
+Produce a mean of PARAFAC component-sample similarity scores, with
+option for limit of quantification (LoQ) threshold. Options also to set a loadings
+'floor' to exclude values below a certain intensity.
 }
