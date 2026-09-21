@@ -77,7 +77,7 @@ combined_pessc_scores <- function(per_eem_ssc_res,
     }
     # Make indexing a bit more straightforward
     if("sample" %in% colnames(loading_values)){
-      fmax_loading <- loading_values %>% select(-c(sample))
+      loading_values <- loading_values %>% select(-c(sample))
     }
     # Use explicit name matching
     combined_val_list <- vector('list', length = length(per_eem_ssc_res)) %>%
