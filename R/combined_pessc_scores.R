@@ -23,10 +23,13 @@ combined_pessc_scores <- function(per_eem_ssc_res,
     # Likely the results from a single-component run of per_eem_ssc()
     if(!isTRUE(LoQ_threshold)){
       # No LoQ parsing; easy as
-      combined_vals <- data.frame(matrix(NA,nrow = 1, ncol = 3)) %>%
-        'colnames<-'(c('mean_mSSC','mean_mTCC','pct_above_LoQ'))
-      combined_vals[,'mean_mSSC'] <- mean(per_eem_ssc_res$mSSC, na.rm = T)
-      combined_vals[,'mean_mTCC'] <- mean(per_eem_ssc_res$mTCC, na.rm = T)
+      combined_vals <- data.frame(matrix(NA,nrow = 1, ncol = 5)) %>%
+        'colnames<-'(c('mean_mSSC','sd_mSSC','mean_mTCC','sd_mTCC','pct_above_LoQ')) %>%
+        mutate(mean_mSSC = mean(per_eem_ssc_res2$mSSC, na.rm = T)) %>%
+        mutate(sd_mSSC = sd(per_eem_ssc_res2$mSSC, na.rm = T)) %>%
+        mutate(mean_mTCC = mean(per_eem_ssc_res2$mTCC, na.rm = T)) %>%
+        mutate(sd_mTCC = sd(per_eem_ssc_res2$mTCC, na.rm = T)) %>%
+        mutate(pct_above_LoQ = (nrow(per_eem_ssc_res2)/nrow(per_eem_ssc_res))*100)
       combined_vals
     } else {
       # We are LoQ parsing. Two routes for this.
@@ -42,11 +45,13 @@ combined_pessc_scores <- function(per_eem_ssc_res,
           per_eem_ssc_res2 <- per_eem_ssc_res %>%
             dplyr::filter(above_LoQ == 1)
           # Generate combined values
-          combined_vals <- data.frame(matrix(NA,nrow = 1, ncol = 3)) %>%
-            'colnames<-'(c('mean_mSSC','mean_mTCC','pct_above_LoQ'))
-          combined_vals[,'mean_mSSC'] <- mean(per_eem_ssc_res2$mSSC, na.rm = T)
-          combined_vals[,'mean_mTCC'] <- mean(per_eem_ssc_res2$mTCC, na.rm = T)
-          combined_vals[,'pct_above_LoQ'] <- (nrow(per_eem_ssc_res2)/nrow(per_eem_ssc_res))*100
+          combined_vals <- data.frame(matrix(NA,nrow = 1, ncol = 5)) %>%
+            'colnames<-'(c('mean_mSSC','sd_mSSC','mean_mTCC','sd_mTCC','pct_above_LoQ')) %>%
+            mutate(mean_mSSC = mean(per_eem_ssc_res2$mSSC, na.rm = T)) %>%
+            mutate(sd_mSSC = sd(per_eem_ssc_res2$mSSC, na.rm = T)) %>%
+            mutate(mean_mTCC = mean(per_eem_ssc_res2$mTCC, na.rm = T)) %>%
+            mutate(sd_mTCC = sd(per_eem_ssc_res2$mTCC, na.rm = T)) %>%
+            mutate(pct_above_LoQ = (nrow(per_eem_ssc_res2)/nrow(per_eem_ssc_res))*100)
           combined_vals
         }
       } else {
