@@ -25,11 +25,11 @@ combined_pessc_scores <- function(per_eem_ssc_res,
       # No LoQ parsing; easy as
       combined_vals <- data.frame(matrix(NA,nrow = 1, ncol = 5)) %>%
         'colnames<-'(c('mean_mSSC','sd_mSSC','mean_mTCC','sd_mTCC','pct_above_LoQ')) %>%
-        mutate(mean_mSSC = mean(per_eem_ssc_res2$mSSC, na.rm = T)) %>%
-        mutate(sd_mSSC = sd(per_eem_ssc_res2$mSSC, na.rm = T)) %>%
-        mutate(mean_mTCC = mean(per_eem_ssc_res2$mTCC, na.rm = T)) %>%
-        mutate(sd_mTCC = sd(per_eem_ssc_res2$mTCC, na.rm = T)) %>%
-        mutate(pct_above_LoQ = (nrow(per_eem_ssc_res2)/nrow(per_eem_ssc_res))*100)
+        mutate(mean_mSSC = mean(per_eem_ssc_res$mSSC, na.rm = T)) %>%
+        mutate(sd_mSSC = sd(per_eem_ssc_res$mSSC, na.rm = T)) %>%
+        mutate(mean_mTCC = mean(per_eem_ssc_res$mTCC, na.rm = T)) %>%
+        mutate(sd_mTCC = sd(per_eem_ssc_res$mTCC, na.rm = T)) %>%
+        mutate(pct_above_LoQ = NA)
       combined_vals
     } else {
       # We are LoQ parsing. Two routes for this.
