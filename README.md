@@ -10,13 +10,10 @@ Spectral Similarity (CS3) method for Excitation Emission matrix (EEM)
 Parallel Factor Analysis (PARAFAC) verification for the R statistical
 programming language.
 
-This package is published as alongside the paper accepted for publication in IOP *Methods and
+For details on the method, refer to the following paper accepted for publication in IOP *Methods and
 Applications in Fluorescence* titled *CS3: a method for quantifying for EEM-PARAFAC
 component specification and superposition in environmental fluorescence
 spectroscopy*.
-
-If you use this package or any code therein, please cite the above
-manuscript.
 
 The current github repo is <https://github.com/MRPHarris/CS3>.
 
